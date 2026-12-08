@@ -46,6 +46,8 @@ To keep agent behavior from regressing, add a scenario to `scenarios.yaml` and r
 
 Important: when you modify core agent behavior such as instructions, tool descriptions, or tasks, workflows, and handoffs, never guess at what works. Start by writing a scenario for the desired behavior. For example, if you're adding a tool, write a scenario that exercises it, then iterate on the tool until the scenario passes. This is how you produce a working, reliable agent.
 
+When you write or edit instructions, follow the [prompting guide](https://docs.livekit.io/agents/start/prompting/) and, for the default Gemma model, [Prompting Gemma](https://docs.livekit.io/agents/models/llm/livekit/#prompting-gemma).
+
 After changing the agent, try it with the [agent debugger](https://docs.livekit.io/testing/debugger/) (CLI 2.19.0 or later) before calling the change done. Start the agent with `lk agent debugger start`, send user turns with `lk agent debugger say "..."`, and read the tool calls in each turn as well as the reply. A passing simulation only covers the inputs its scenarios use, so also try other inputs in the debugger, where each tool call's arguments and result show problems the reply hides. Run `lk agent debugger restart` after every code edit, since a running session keeps the old code, and `lk agent debugger stop` when you're done.
 
 ## Debugging
