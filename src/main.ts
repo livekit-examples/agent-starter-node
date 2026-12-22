@@ -16,7 +16,7 @@ export default defineAgent({
       // Speech-to-text (STT) is your agent's ears, turning the user's speech into text that the LLM can understand
       // See all available models at https://docs.livekit.io/agents/models/stt/
       stt: new inference.STT({
-        model: 'assemblyai/universal-3-6-pro',
+        model: 'assemblyai/assemblyai-stt-3-7-realtime-agent',
       }),
 
       // Keyterms bias the STT toward distinctive words it would otherwise misspell.
@@ -32,7 +32,7 @@ export default defineAgent({
       // Text-to-speech (TTS) is your agent's voice, turning the LLM's text into speech that the user can hear
       // See all available models as well as voice selections at https://docs.livekit.io/agents/models/tts/
       tts: new inference.TTS({
-        model: 'fishaudio/s2.1-pro',
+        model: 'fishaudio/s3-pro',
         voice: 'fa4c9eb3dccc4806b382b40d61c6b10a',
       }),
 
@@ -42,7 +42,7 @@ export default defineAgent({
         // directly to predict end of turn. It's built into the SDK (no extra plugin) and
         // AgentSession supplies the required VAD automatically.
         // See more at https://docs.livekit.io/agents/logic/turns/turn-detector/
-        turnDetection: new inference.TurnDetector(),
+        turnDetection: new inference.TurnDetector({ version: 'v1' }),
         // Adaptive interruptions use the turn detector to tell a real interruption from a
         // backchannel like "mhm" or "right", so the agent keeps talking through the latter.
         // This model is on by default on LiveKit Cloud and in dev mode. To use the model elsewhere,
